@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marj.ean1208 · Repostería Artesanal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   TOKENS
+══════════════════════════════════════ */
+:root{
+  --bg:       #0D0D12;
+  --surface:  #16151E;
+  --card:     #1E1C2A;
+  --violet:   #7C3AED;
+  --violet2:  #A855F7;
+  --silver:   #C8D0DC;
+  --silver2:  #E8ECF2;
+  --gold:     #D4A853;
+  --cream:    #F5F0E8;
+  --white:    #FFFFFF;
+  --text:     #E8E4F0;
+  --muted:    #9D94B8;
+  --border:   rgba(124,58,237,0.22);
+  --wa:       #25D366;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ══════════════════════════════════════
+   SIDEBAR MENU
+══════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(3px);
+  z-index:200;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.3s;
+}
+.overlay.open{opacity:1;pointer-events:auto}
+
+.sidebar{
+  position:fixed;top:0;left:0;
+  width:min(320px,85vw);height:100%;
+  background:linear-gradient(180deg,#1A1628 0%,#0F0D18 100%);
+  border-right:1px solid var(--border);
+  z-index:210;
+  transform:translateX(-100%);
+  transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+}
+.sidebar.open{transform:translateX(0)}
+
+.sidebar-header{
+  display:flex;align-items:center;gap:12px;
+  padding:28px 24px 20px;
+  border-bottom:1px solid var(--border);
+}
+.sidebar-logo{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--violet2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.sidebar-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:700;
+  color:var(--silver2);line-height:1.2;
+}
+.sidebar-brand span{color:var(--violet2);font-style:italic}
+.sidebar-close{
+  margin-left:auto;background:none;border:none;
+  color:var(--muted);font-size:1.4rem;cursor:pointer;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  border-radius:8px;transition:background 0.2s,color 0.2s;
+}
+.sidebar-close:hover{background:rgba(255,255,255,0.07);color:var(--text)}
+
+.sidebar nav{padding:10px 0;flex:1}
+.nav-item{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 24px;
+  color:var(--muted);font-size:0.93rem;font-weight:500;
+  cursor:pointer;border:none;background:none;width:100%;text-align:left;
+  transition:background 0.18s,color 0.18s;
+  position:relative;
+}
+.nav-item:hover,.nav-item.active{
+  background:rgba(124,58,237,0.12);
+  color:var(--silver2);
+}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:20%;bottom:20%;
+  width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--violet),var(--violet2));
+}
+.nav-icon{font-size:1.15rem;width:22px;text-align:center;flex-shrink:0}
+.nav-badge{
+  margin-left:auto;background:var(--violet);
+  color:#fff;font-size:0.7rem;font-weight:700;
+  padding:2px 7px;border-radius:999px;
+  min-width:20px;text-align:center;
+}
+
+/* ══════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:64px;
+  background:rgba(13,13,18,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;
+  gap:14px;
+}
+.hamburger{
+  background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;gap:5px;
+  padding:8px;border-radius:8px;
+  transition:background 0.2s;
+}
+.hamburger:hover{background:rgba(124,58,237,0.15)}
+.hamburger span{
+  display:block;width:22px;height:2px;
+  background:var(--silver);border-radius:2px;
+  transition:all 0.3s;
+}
+.topbar-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:700;
+  color:var(--silver2);
+}
+.topbar-brand em{color:var(--violet2);font-style:italic}
+.topbar-cart{
+  margin-left:auto;background:none;border:none;
+  cursor:pointer;position:relative;
+  font-size:1.4rem;padding:6px;
+  color:var(--silver);
+  border-radius:8px;transition:background 0.2s;
+}
+.topbar-cart:hover{background:rgba(124,58,237,0.15)}
+.cart-count{
+  position:absolute;top:-2px;right:-2px;
+  background:var(--violet);color:#fff;
+  font-size:0.65rem;font-weight:700;
+  width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ══════════════════════════════════════
+   PAGES CONTAINER
+══════════════════════════════════════ */
+.page{display:none;padding-top:64px}
+.page.active{display:block}
+
+/* ══════════════════════════════════════
+   PAGE 1 – INICIO / HERO
+══════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:80px 24px 60px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,rgba(124,58,237,0.18) 0%,transparent 70%),
+    var(--bg);
+  position:relative;overflow:hidden;
+}
+/* subtle floating orbs */
+.hero::before,.hero::after{
+  content:'';position:absolute;border-radius:50%;pointer-events:none;
+  animation:float 8s ease-in-out infinite;
+}
+.hero::before{
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(124,58,237,0.12),transparent 70%);
+  top:-100px;left:-100px;
+}
+.hero::after{
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(168,85,247,0.1),transparent 70%);
+  bottom:-50px;right:-50px;
+  animation-delay:-4s;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+/* Company image placeholder / avatar */
+.company-avatar{
+  width:120px;height:120px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet) 0%,var(--violet2) 50%,var(--silver) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.2rem;
+  margin-bottom:28px;
+  box-shadow:0 0 0 6px rgba(124,58,237,0.15),0 0 0 12px rgba(124,58,237,0.07);
+  position:relative;z-index:1;
+  overflow:hidden;
+}
+.company-avatar img{
+  width:100%;height:100%;object-fit:cover;
+  display:none; /* shown via JS if img loads */
+}
+
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,0.15);
+  border:1px solid rgba(124,58,237,0.35);
+  color:var(--violet2);
+  font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;
+  padding:7px 18px;border-radius:999px;
+  margin-bottom:22px;position:relative;z-index:1;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--violet2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,10vw,6.5rem);
+  font-weight:700;line-height:1.0;
+  background:linear-gradient(135deg,var(--silver2) 0%,var(--violet2) 50%,var(--silver) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:16px;position:relative;z-index:1;
+}
+.hero-title em{font-style:italic}
+
+.hero-msg{
+  font-size:1.05rem;font-weight:300;color:var(--muted);
+  max-width:460px;line-height:1.78;margin-bottom:48px;
+  position:relative;z-index:1;
+}
+.hero-msg strong{color:var(--silver2);font-weight:500}
+
+/* hero buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;position:relative;z-index:1}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 28px;border-radius:14px;
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:transform 0.18s,box-shadow 0.18s,filter 0.18s;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+
+.btn-ig{
+  background:linear-gradient(135deg,#833AB4,#E1306C,#F77737);
+  color:#fff;box-shadow:0 6px 24px rgba(225,48,108,0.3);
+}
+.btn-wa-hero{
+  background:linear-gradient(135deg,#0D0D12 0%,#2A1F50 30%,var(--violet) 65%,var(--silver) 100%);
+  color:#fff;
+  border:1.5px solid rgba(200,208,220,0.35);
+  box-shadow:0 6px 28px rgba(124,58,237,0.4);
+  position:relative;overflow:hidden;
+}
+.btn-wa-hero::after{
+  content:'';position:absolute;top:0;left:-60%;
+  width:40%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform:skewX(-20deg);
+  animation:gloss 3s ease-in-out infinite;
+}
+@keyframes gloss{0%{left:-60%}60%,100%{left:130%}}
+
+/* ══════════════════════════════════════
+   PAGE 2 – PERFIL
+══════════════════════════════════════ */
+.profile-page{padding:80px 24px 60px;max-width:660px;margin:0 auto}
+.profile-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;padding:40px 32px;
+  text-align:center;margin-bottom:24px;
+}
+.profile-avatar{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--violet2),var(--silver));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;margin:0 auto 20px;
+  box-shadow:0 0 0 4px rgba(124,58,237,0.2);
+}
+.profile-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;color:var(--silver2);margin-bottom:6px;
+}
+.profile-tag{color:var(--violet2);font-size:0.9rem;margin-bottom:14px}
+.profile-bio{color:var(--muted);font-size:0.92rem;line-height:1.7}
+.profile-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);border-radius:16px;overflow:hidden;
+  margin-top:24px;
+}
+.stat{
+  background:var(--card);padding:18px 12px;text-align:center;
+}
+.stat-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:700;color:var(--violet2);
+}
+.stat-lbl{font-size:0.75rem;color:var(--muted);margin-top:2px}
+
+/* ══════════════════════════════════════
+   SECTION HEADERS (shared)
+══════════════════════════════════════ */
+.sec-header{
+  text-align:center;padding:52px 24px 36px;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,5vw,2.6rem);
+  color:var(--silver2);margin-bottom:8px;
+}
+.sec-sub{color:var(--muted);font-size:0.93rem;max-width:500px;margin:0 auto}
+.sec-line{
+  width:50px;height:3px;
+  background:linear-gradient(90deg,var(--violet),var(--violet2));
+  border-radius:99px;margin:14px auto 0;
+}
+
+/* ══════════════════════════════════════
+   PAGE 3 – GALERÍA / POSTRES CON PRECIOS
+══════════════════════════════════════ */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:20px;padding:0 20px 60px;
+  max-width:1100px;margin:0 auto;
+}
+.postre-card{
+  background:var(--card);border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+.postre-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(124,58,237,0.2)}
+
+.postre-img-wrap{position:relative;height:190px;overflow:hidden}
+.postre-img-wrap .emoji-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  background:linear-gradient(135deg,#1E1C2A,#2A2040);
+}
+.postre-img-wrap img{
+  position:relative;z-index:1;
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.4s;
+}
+.postre-card:hover .postre-img-wrap img{transform:scale(1.06)}
+
+.postre-body{padding:18px 18px 20px}
+.postre-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.18rem;font-weight:700;
+  color:var(--silver2);margin-bottom:6px;
+}
+.postre-desc{font-size:0.84rem;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.postre-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.postre-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--violet2);
+}
+.btn-add{
+  background:linear-gradient(135deg,var(--violet),var(--violet2));
+  color:#fff;border:none;cursor:pointer;
+  padding:8px 16px;border-radius:10px;
+  font-size:0.83rem;font-weight:600;
+  transition:filter 0.18s,transform 0.18s;
+}
+.btn-add:hover{filter:brightness(1.15);transform:scale(1.04)}
+
+/* ══════════════════════════════════════
+   PAGE 4 – CARRITO
+══════════════════════════════════════ */
+.cart-page{padding:80px 24px 80px;max-width:640px;margin:0 auto}
+.cart-empty{
+  text-align:center;padding:60px 24px;
+  color:var(--muted);font-size:1rem;
+}
+.cart-empty .big-emoji{font-size:3.5rem;margin-bottom:14px}
+
+.cart-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:18px 20px;
+  display:flex;align-items:center;gap:16px;margin-bottom:14px;
+}
+.cart-item-emoji{font-size:2rem;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:600;color:var(--silver2);font-size:0.95rem;margin-bottom:4px}
+.cart-item-price{color:var(--violet2);font-size:0.9rem;font-weight:600}
+.cart-qty{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.qty-btn{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--border);
+  background:rgba(124,58,237,0.12);color:var(--silver2);
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background 0.18s;
+}
+.qty-btn:hover{background:rgba(124,58,237,0.28)}
+.qty-num{color:var(--silver2);font-weight:700;min-width:20px;text-align:center}
+
+.cart-total-box{
+  background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(168,85,247,0.1));
+  border:1px solid var(--border);border-radius:16px;
+  padding:20px 24px;margin-top:8px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cart-total-lbl{color:var(--muted);font-size:0.9rem}
+.cart-total-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;color:var(--violet2);
+}
+.btn-order{
+  width:100%;margin-top:18px;padding:16px;
+  background:linear-gradient(135deg,var(--violet),var(--violet2));
+  color:#fff;border:none;border-radius:14px;cursor:pointer;
+  font-size:1rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:filter 0.18s,transform 0.18s;
+}
+.btn-order:hover{filter:brightness(1.1);transform:translateY(-2px)}
+
+/* ══════════════════════════════════════
+   PAGE 5 – GARANTÍA
+══════════════════════════════════════ */
+.guarantee-page{padding:80px 24px 60px;max-width:720px;margin:0 auto}
+.g-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:32px;margin-bottom:20px;
+  display:flex;gap:20px;align-items:flex-start;
+}
+.g-icon{
+  width:52px;height:52px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(168,85,247,0.15));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+}
+.g-title{font-weight:700;color:var(--silver2);margin-bottom:6px;font-size:1rem}
+.g-text{color:var(--muted);font-size:0.88rem;line-height:1.65}
+
+/* ══════════════════════════════════════
+   PAGE 6 – MEDIOS DE PAGO
+══════════════════════════════════════ */
+.pay-page{padding:80px 24px 60px;max-width:680px;margin:0 auto}
+.pay-method{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:28px 28px;margin-bottom:20px;
+}
+.pay-method-title{
+  display:flex;align-items:center;gap:12px;
+  font-weight:700;color:var(--silver2);font-size:1rem;
+  margin-bottom:16px;
+}
+.pay-method-icon{font-size:1.5rem}
+.pay-detail{
+  background:rgba(124,58,237,0.08);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;margin-bottom:10px;
+}
+.pay-detail-lbl{font-size:0.75rem;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.08em}
+.pay-detail-val{color:var(--silver2);font-weight:600;font-size:0.95rem;word-break:break-all}
+.alias-box{
+  background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(168,85,247,0.1));
+  border:1px solid rgba(168,85,247,0.3);
+  border-radius:14px;padding:20px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.alias-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--violet2)}
+.copy-btn{
+  background:rgba(124,58,237,0.2);border:1px solid var(--border);
+  color:var(--silver2);border-radius:8px;padding:7px 14px;
+  font-size:0.8rem;cursor:pointer;transition:background 0.18s;white-space:nowrap;
+}
+.copy-btn:hover{background:rgba(124,58,237,0.35)}
+
+/* ══════════════════════════════════════
+   PAGE 7 – REDES SOCIALES
+══════════════════════════════════════ */
+.social-page{padding:80px 24px 60px;max-width:600px;margin:0 auto}
+.social-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:26px 28px;margin-bottom:16px;
+  display:flex;align-items:center;gap:18px;
+  text-decoration:none;cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.social-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(124,58,237,0.18)}
+.social-icon-wrap{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex-shrink:0;
+}
+.social-icon-wrap.fb{background:linear-gradient(135deg,#1877F2,#0D5FB3)}
+.social-icon-wrap.ig{background:linear-gradient(135deg,#833AB4,#E1306C,#F77737)}
+.social-icon-wrap.wa{background:linear-gradient(135deg,#25D366,#128C7E)}
+.social-info{}
+.social-name{font-weight:700;color:var(--silver2);font-size:0.97rem;margin-bottom:4px}
+.social-handle{color:var(--muted);font-size:0.83rem}
+.social-arrow{margin-left:auto;color:var(--muted);font-size:1.2rem}
+
+/* ══════════════════════════════════════
+   PAGE 8 – RESERVA CON SEÑA
+══════════════════════════════════════ */
+.reserve-page{padding:80px 24px 60px;max-width:680px;margin:0 auto}
+.reserve-hero{
+  text-align:center;
+  background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(168,85,247,0.08));
+  border:1px solid var(--border);border-radius:24px;
+  padding:40px 28px;margin-bottom:28px;
+}
+.reserve-hero .big-icon{font-size:3rem;margin-bottom:14px}
+.reserve-hero h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;color:var(--silver2);margin-bottom:10px;
+}
+.reserve-hero p{color:var(--muted);font-size:0.93rem;line-height:1.7}
+.reserve-step{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:22px 24px;margin-bottom:14px;
+  display:flex;gap:18px;align-items:flex-start;
+}
+.step-num{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--violet2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.9rem;color:#fff;
+}
+.step-content{}
+.step-title{font-weight:700;color:var(--silver2);margin-bottom:4px}
+.step-text{color:var(--muted);font-size:0.87rem;line-height:1.6}
+
+.btn-reserve{
+  width:100%;padding:16px;margin-top:8px;
+  background:linear-gradient(135deg,#0D0D12,var(--violet),var(--violet2),var(--silver));
+  color:#fff;border:1.5px solid rgba(200,208,220,0.3);
+  border-radius:14px;cursor:pointer;
+  font-size:1rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 6px 28px rgba(124,58,237,0.35);
+  transition:filter 0.18s,transform 0.18s;
+}
+.btn-reserve:hover{filter:brightness(1.1);transform:translateY(-3px)}
+
+/* ══════════════════════════════════════
+   FLOATING WA BUTTON
+══════════════════════════════════════ */
+.wa-float{
+  position:fixed;bottom:28px;right:24px;z-index:300;
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#000 0%,#1a0a2e 30%,var(--violet) 65%,var(--silver) 100%);
+  color:#fff;
+  padding:13px 20px;border-radius:999px;
+  font-weight:600;font-size:0.9rem;
+  box-shadow:0 6px 28px rgba(124,58,237,0.5),0 2px 8px rgba(0,0,0,0.4);
+  text-decoration:none;
+  border:1.5px solid rgba(200,208,220,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+  overflow:hidden;
+}
+.wa-float::after{
+  content:'';position:absolute;top:0;left:-60%;
+  width:40%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.22),transparent);
+  transform:skewX(-20deg);
+  animation:gloss 3s ease-in-out infinite;
+}
+.wa-float:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 10px 36px rgba(124,58,237,0.6)}
+.wa-float svg{width:22px;height:22px;flex-shrink:0;position:relative;z-index:1}
+.wa-float span{position:relative;z-index:1}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:90px;right:24px;z-index:500;
+  background:var(--violet);color:#fff;
+  padding:10px 18px;border-radius:10px;
+  font-size:0.85rem;font-weight:600;
+  opacity:0;transform:translateY(10px);
+  transition:opacity 0.3s,transform 0.3s;
+  pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:480px){
+  .btn-row{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}
+  .btn{justify-content:center;width:100%}
+  .gallery-grid{grid-template-columns:1fr}
+  .wa-float span{display:none}
+  .wa-float{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ OVERLAY ══ -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🎂</div>
+    <div class="sidebar-brand">Marj.<span>ean</span>1208</div>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <nav>
+    <button class="nav-item active" onclick="goTo('inicio')">
+      <span class="nav-icon">🏠</span> Inicio
+    </button>
+    <button class="nav-item" onclick="goTo('perfil')">
+      <span class="nav-icon">👤</span> Perfil
+    </button>
+    <button class="nav-item" onclick="goTo('galeria')">
+      <span class="nav-icon">🍰</span> Postres con precios
+    </button>
+    <button class="nav-item" onclick="goTo('carrito')">
+      <span class="nav-icon">🛒</span> Carrito
+      <span class="nav-badge" id="badge-nav">0</span>
+    </button>
+    <button class="nav-item" onclick="goTo('garantia')">
+      <span class="nav-icon">🛡️</span> Garantía
+    </button>
+    <button class="nav-item" onclick="goTo('pagos')">
+      <span class="nav-icon">💳</span> Medios de pago
+    </button>
+    <button class="nav-item" onclick="goTo('redes')">
+      <span class="nav-icon">📲</span> Redes sociales
+    </button>
+    <button class="nav-item" onclick="goTo('reserva')">
+      <span class="nav-icon">📋</span> Reservar con seña
+    </button>
+  </nav>
+</aside>
+
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <button class="hamburger" onclick="openSidebar()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-brand">Marj.<em>ean</em>1208</span>
+  <button class="topbar-cart" onclick="goTo('carrito')" aria-label="Carrito">
+    🛒 <span class="cart-count" id="cart-count">0</span>
+  </button>
+</header>
+
+<!-- ══════════════════════════════════
+     PAGE: INICIO
+══════════════════════════════════ -->
+<section class="page active" id="page-inicio">
+  <div class="hero">
+    <div class="company-avatar">
+      🎂
+      <!-- Para usar tu foto: <img src="TU_FOTO.jpg" alt="Marj.ean1208"/> -->
+    </div>
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Repostería Artesanal · Pedidos con amor
+    </div>
+    <h1 class="hero-title">Marj.<em>ean</em>1208</h1>
+    <p class="hero-msg">
+      Dulces hechos con ingredientes de calidad y el sabor casero que tanto extrañabas.<br/>
+      <strong>Pedidos personalizados para cada ocasión especial. 🍰</strong>
+    </p>
+    <div class="btn-row">
+      <a href="https://www.instagram.com/marj.ean1208" target="_blank" class="btn btn-ig">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Ver en Instagram
+      </a>
+      <a href="https://wa.me/543704830447?text=¡Hola%2C%20cómo%20estás!%20¿Qué%20te%20gustaría%20encargar%3F%20🍰" target="_blank" class="btn btn-wa-hero">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.763.461 3.418 1.268 4.858L2.05 22l5.294-1.387A9.96 9.96 0 0012.004 22C17.523 22 22 17.523 22 12.004 22 6.477 17.523 2 12.004 2zm0 18.18a8.177 8.177 0 01-4.174-1.14l-.299-.178-3.143.824.838-3.066-.195-.315A8.18 8.18 0 0112.004 3.82c4.518 0 8.18 3.663 8.18 8.184 0 4.518-3.662 8.176-8.18 8.176z"/></svg>
+        ¡Hola! ¿Qué te gustaría encargar?
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: PERFIL
+══════════════════════════════════ -->
+<section class="page" id="page-perfil">
+  <div class="profile-page">
+    <div class="sec-header">
+      <h2 class="sec-title">Perfil</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-avatar">🎂</div>
+      <div class="profile-name">Marj.ean1208</div>
+      <div class="profile-tag">@marj.ean1208 · Repostería Artesanal</div>
+      <div class="profile-bio">
+        Somos una repostería artesanal con pasión por los sabores caseros y la calidad. Cada postre es preparado con ingredientes seleccionados y mucho amor. Hacemos pedidos personalizados para cumpleaños, reuniones y cualquier ocasión especial. 🍰💜
+      </div>
+      <div class="profile-stats">
+        <div class="stat"><div class="stat-val">100%</div><div class="stat-lbl">Artesanal</div></div>
+        <div class="stat"><div class="stat-val">11+</div><div class="stat-lbl">Variedades</div></div>
+        <div class="stat"><div class="stat-val">💜</div><div class="stat-lbl">Con amor</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: GALERÍA
+══════════════════════════════════ -->
+<section class="page" id="page-galeria">
+  <div class="sec-header">
+    <h2 class="sec-title">Nuestros postres</h2>
+    <p class="sec-sub">Elegí tu favorito y agregalo al carrito 🛒</p>
+    <div class="sec-line"></div>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: CARRITO
+══════════════════════════════════ -->
+<section class="page" id="page-carrito">
+  <div class="cart-page">
+    <div class="sec-header" style="padding-top:16px">
+      <h2 class="sec-title">Tu carrito</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div id="cart-content"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: GARANTÍA
+══════════════════════════════════ -->
+<section class="page" id="page-garantia">
+  <div class="guarantee-page">
+    <div class="sec-header" style="padding-top:16px">
+      <h2 class="sec-title">Nuestra garantía</h2>
+      <p class="sec-sub">Tu satisfacción es nuestra prioridad</p>
+      <div class="sec-line"></div>
+    </div>
+    <div class="g-card">
+      <div class="g-icon">🌿</div>
+      <div><div class="g-title">Ingredientes frescos y naturales</div><div class="g-text">Usamos ingredientes frescos y de calidad en cada preparación. Sin conservantes artificiales ni aditivos. Todo hecho el mismo día del pedido o máximo 24 horas antes de la entrega.</div></div>
+    </div>
+    <div class="g-card">
+      <div class="g-icon">🎯</div>
+      <div><div class="g-title">Fidelidad al pedido</div><div class="g-text">Preparamos exactamente lo que acordamos. Si el pedido no cumple con lo prometido, lo rehacemos o te devolvemos el importe correspondiente. Tu confianza vale todo.</div></div>
+    </div>
+    <div class="g-card">
+      <div class="g-icon">📦</div>
+      <div><div class="g-title">Entrega en tiempo y forma</div><div class="g-text">Coordinamos la entrega con anticipación y cumplimos el horario pactado. En caso de demora mayor a 30 minutos, te avisamos con tiempo y compensamos el inconveniente.</div></div>
+    </div>
+    <div class="g-card">
+      <div class="g-icon">💬</div>
+      <div><div class="g-title">Atención personalizada</div><div class="g-text">Respondemos todas tus consultas por WhatsApp o Instagram. Estamos disponibles para adaptar cada pedido a tus gustos, restricciones alimentarias o necesidades especiales.</div></div>
+    </div>
+    <div class="g-card">
+      <div class="g-icon">💜</div>
+      <div><div class="g-title">Hecho con amor</div><div class="g-text">Cada postre lleva tiempo, dedicación y cariño. No somos una fábrica — somos una repostería artesanal que valora cada pedido como si fuera para nuestra propia familia.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: PAGOS
+══════════════════════════════════ -->
+<section class="page" id="page-pagos">
+  <div class="pay-page">
+    <div class="sec-header" style="padding-top:16px">
+      <h2 class="sec-title">Medios de pago</h2>
+      <p class="sec-sub">Elegí el que más te convenga</p>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="pay-method">
+      <div class="pay-method-title"><span class="pay-method-icon">💵</span> Efectivo</div>
+      <div class="pay-detail">
+        <div class="pay-detail-lbl">¿Cuándo se paga?</div>
+        <div class="pay-detail-val">Al momento de la entrega o con seña previa para pedidos grandes.</div>
+      </div>
+    </div>
+
+    <div class="pay-method">
+      <div class="pay-method-title"><span class="pay-method-icon">📲</span> Mercado Pago</div>
+      <div class="pay-detail">
+        <div class="pay-detail-lbl">Alias</div>
+        <div class="alias-box">
+          <span class="alias-text">rayo.alcuza.afino.mp</span>
+          <button class="copy-btn" onclick="copyAlias()">📋 Copiar</button>
+        </div>
+      </div>
+      <div class="pay-detail" style="margin-top:10px">
+        <div class="pay-detail-lbl">Titular de la cuenta</div>
+        <div class="pay-detail-val">Yamila Martina Álvarez</div>
+      </div>
+      <div class="pay-detail">
+        <div class="pay-detail-lbl">Instrucciones</div>
+        <div class="pay-detail-val">Transferí el monto acordado al alias y enviá el comprobante por WhatsApp para confirmar tu pedido.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: REDES
+══════════════════════════════════ -->
+<section class="page" id="page-redes">
+  <div class="social-page">
+    <div class="sec-header" style="padding-top:16px">
+      <h2 class="sec-title">Redes sociales</h2>
+      <p class="sec-sub">Seguinos y escribinos por donde prefieras</p>
+      <div class="sec-line"></div>
+    </div>
+
+    <a href="https://www.facebook.com/yamila.martina.alvarez" target="_blank" class="social-card">
+      <div class="social-icon-wrap fb">📘</div>
+      <div class="social-info">
+        <div class="social-name">Facebook</div>
+        <div class="social-handle">Yamila Martina Álvarez</div>
+      </div>
+      <span class="social-arrow">→</span>
+    </a>
+
+    <a href="https://www.instagram.com/marj.ean1208" target="_blank" class="social-card">
+      <div class="social-icon-wrap ig">📸</div>
+      <div class="social-info">
+        <div class="social-name">Instagram</div>
+        <div class="social-handle">@marj.ean1208</div>
+      </div>
+      <span class="social-arrow">→</span>
+    </a>
+
+    <a href="https://wa.me/543704830447?text=¡Hola%2C%20cómo%20estás!%20¿Qué%20te%20gustaría%20encargar%3F%20🍰" target="_blank" class="social-card">
+      <div class="social-icon-wrap wa">💬</div>
+      <div class="social-info">
+        <div class="social-name">WhatsApp</div>
+        <div class="social-handle">+54 370 483-0447</div>
+      </div>
+      <span class="social-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: RESERVA
+══════════════════════════════════ -->
+<section class="page" id="page-reserva">
+  <div class="reserve-page">
+    <div class="reserve-hero">
+      <div class="big-icon">📋</div>
+      <h2>Reservá con seña</h2>
+      <p>Para garantizar tu pedido en fecha y horario, pedimos una seña del 50% del total al momento de confirmar. El resto se abona en la entrega.</p>
+    </div>
+
+    <div class="reserve-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Contactanos por WhatsApp o Instagram</div>
+        <div class="step-text">Escribinos para contarnos tu pedido: producto, cantidad, fecha de entrega y cualquier personalización que necesites.</div>
+      </div>
+    </div>
+    <div class="reserve-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Confirmación y presupuesto</div>
+        <div class="step-text">Te enviamos el precio total del pedido. Una vez acordado, procedemos con el pago de la seña (50%).</div>
+      </div>
+    </div>
+    <div class="reserve-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Pago de la seña</div>
+        <div class="step-text">Podés abonar la seña en efectivo o por Mercado Pago al alias <strong style="color:var(--violet2)">rayo.alcuza.afino.mp</strong> (Yamila Martina Álvarez). Envianos el comprobante.</div>
+      </div>
+    </div>
+    <div class="reserve-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">¡Listo! Tu pedido queda reservado</div>
+        <div class="step-text">Con la seña confirmada, tu pedido queda asegurado. El saldo restante se abona al momento de la entrega.</div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/543704830447?text=¡Hola!%20Quiero%20hacer%20una%20reserva%20con%20seña%20🍰" target="_blank">
+      <button class="btn-reserve">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.763.461 3.418 1.268 4.858L2.05 22l5.294-1.387A9.96 9.96 0 0012.004 22C17.523 22 22 17.523 22 12.004 22 6.477 17.523 2 12.004 2zm0 18.18a8.177 8.177 0 01-4.174-1.14l-.299-.178-3.143.824.838-3.066-.195-.315A8.18 8.18 0 0112.004 3.82c4.518 0 8.18 3.663 8.18 8.184 0 4.518-3.662 8.176-8.18 8.176z"/></svg>
+        Reservar mi pedido por WhatsApp
+      </button>
+    </a>
+  </div>
+</section>
+
+<!-- ══ FLOATING WA ══ -->
+<a href="https://wa.me/543704830447?text=¡Hola%2C%20cómo%20estás!%20¿Qué%20te%20gustaría%20encargar%3F%20🍰"
+   target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.763.461 3.418 1.268 4.858L2.05 22l5.294-1.387A9.96 9.96 0 0012.004 22C17.523 22 22 17.523 22 12.004 22 6.477 17.523 2 12.004 2zm0 18.18a8.177 8.177 0 01-4.174-1.14l-.299-.178-3.143.824.838-3.066-.195-.315A8.18 8.18 0 0112.004 3.82c4.518 0 8.18 3.663 8.18 8.184 0 4.518-3.662 8.176-8.18 8.176z"/></svg>
+  <span>¡Hola! ¿Qué te gustaría encargar?</span>
+</a>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+/* ── DATA ── */
+const postres = [
+  { id:1,  name:'Budín de Pan',             emoji:'🍞', price:1800, img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=240&fit=crop', desc:'Receta tradicional con miga suave y costra dorada. Ideal para desayuno o merienda. En porciones o molde entero.' },
+  { id:2,  name:'Budín Tradicional',         emoji:'🍮', price:1600, img:'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&h=240&fit=crop', desc:'El clásico de siempre: esponjoso, húmedo y con sabor casero. Perfecto para regalar o compartir en familia.' },
+  { id:3,  name:'Budín con Frutos Secos',   emoji:'🌰', price:2100, img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=240&fit=crop', desc:'Nueces, almendras y pasas en masa aromática. Más nutritivo y especial. Para quienes buscan algo diferente.' },
+  { id:4,  name:'Lemon Pie',                emoji:'🍋', price:2400, img:'https://images.unsplash.com/photo-1519915028121-7d3463d5b1ff?w=400&h=240&fit=crop', desc:'Crema de limón ácida sobre masa quebrada, con merengue italiano dorado. Refrescante y elegante.' },
+  { id:5,  name:'Chocotorta',               emoji:'🍫', price:2800, img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=240&fit=crop', desc:'Capas de galletitas chocolatadas con crema de queso y dulce de leche. Un clásico argentino irresistible.' },
+  { id:6,  name:'Chiscaque',                emoji:'🥐', price:1900, img:'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=400&h=240&fit=crop', desc:'Masa crocante con relleno dulce en capas. Una delicia única que sorprende. Sabores de temporada.' },
+  { id:7,  name:'Bizcochuelo',              emoji:'🎂', price:1700, img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=240&fit=crop', desc:'Base esponjosa perfecta sola o para tortas decoradas. Vainilla, chocolate o combinado. Tamaños a elección.' },
+  { id:8,  name:'Pastafrolas',              emoji:'🥧', price:1500, img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&h=240&fit=crop', desc:'Masa tierna de manteca con relleno de membrillo o batata. La infaltable del mate. Entera o en porciones.' },
+  { id:9,  name:'Muffins',                  emoji:'🧁', price:350,  img:'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=400&h=240&fit=crop', desc:'Tiernos por dentro, dorados por fuera. Sabores: vainilla, chocolate, limón, banana-nuez. Ideales para eventos.' },
+  { id:10, name:'Tortas personalizadas',    emoji:'🎂', price:4500, img:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=400&h=240&fit=crop', desc:'Tortas para cumpleaños, casamientos y ocasiones especiales. Diseño, sabor y relleno a elección. Consultá.' },
+  { id:11, name:'Tartas Frutales',          emoji:'🫐', price:2200, img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=240&fit=crop', desc:'Crema pastelera con fruta fresca de temporada. Frutillas, arándanos, durazno y más. Frescas y preciosas.' },
+];
+
+let cart = {};
+
+/* ── GALLERY BUILD ── */
+function buildGallery(){
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = postres.map(p => `
+    <div class="postre-card">
+      <div class="postre-img-wrap">
+        <div class="emoji-bg">${p.emoji}</div>
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'"/>
+      </div>
+      <div class="postre-body">
+        <div class="postre-name">${p.name}</div>
+        <div class="postre-desc">${p.desc}</div>
+        <div class="postre-footer">
+          <div class="postre-price">$${p.price.toLocaleString('es-AR')}</div>
+          <button class="btn-add" onclick="addToCart(${p.id})">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── CART ── */
+function addToCart(id){
+  cart[id] = (cart[id]||0)+1;
+  updateCartUI();
+  showToast('¡Agregado al carrito! 🛒');
+}
+
+function changeQty(id, delta){
+  cart[id] = (cart[id]||0)+delta;
+  if(cart[id]<=0) delete cart[id];
+  updateCartUI();
+  renderCart();
+}
+
+function updateCartUI(){
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cart-count').textContent = total;
+  document.getElementById('badge-nav').textContent = total;
+}
+
+function renderCart(){
+  const el = document.getElementById('cart-content');
+  const keys = Object.keys(cart).map(Number);
+  if(!keys.length){
+    el.innerHTML=`<div class="cart-empty"><div class="big-emoji">🛒</div><p>Tu carrito está vacío.<br/>Explorá nuestros postres y agregá lo que más te guste.</p></div>`;
+    return;
+  }
+  let subtotal=0;
+  const items = keys.map(id=>{
+    const p = postres.find(x=>x.id===id);
+    const qty = cart[id];
+    subtotal += p.price*qty;
+    return `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${p.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-price">$${(p.price*qty).toLocaleString('es-AR')}</div>
+        </div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+          <span class="qty-num">${qty}</span>
+          <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  const itemsText = keys.map(id=>{
+    const p=postres.find(x=>x.id===id);
+    return `${p.name} x${cart[id]}`;
+  }).join(', ');
+
+  const waMsg = encodeURIComponent(`¡Hola! Quiero hacer este pedido:\n${itemsText}\nTotal estimado: $${subtotal.toLocaleString('es-AR')}\n¿Podemos coordinar? 🍰`);
+
+  el.innerHTML = items + `
+    <div class="cart-total-box">
+      <div class="cart-total-lbl">Total estimado</div>
+      <div class="cart-total-val">$${subtotal.toLocaleString('es-AR')}</div>
+    </div>
+    <a href="https://wa.me/543704830447?text=${waMsg}" target="_blank">
+      <button class="btn-order">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.763.461 3.418 1.268 4.858L2.05 22l5.294-1.387A9.96 9.96 0 0012.004 22C17.523 22 22 17.523 22 12.004 22 6.477 17.523 2 12.004 2zm0 18.18a8.177 8.177 0 01-4.174-1.14l-.299-.178-3.143.824.838-3.066-.195-.315A8.18 8.18 0 0112.004 3.82c4.518 0 8.18 3.663 8.18 8.184 0 4.518-3.662 8.176-8.18 8.176z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+    </a>`;
+}
+
+/* ── NAV ── */
+const pageMap = {
+  inicio:'page-inicio', perfil:'page-perfil', galeria:'page-galeria',
+  carrito:'page-carrito', garantia:'page-garantia', pagos:'page-pagos',
+  redes:'page-redes', reserva:'page-reserva'
+};
+
+function goTo(key){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(pageMap[key]).classList.add('active');
+  const items = document.querySelectorAll('.nav-item');
+  const idx = Object.keys(pageMap).indexOf(key);
+  if(items[idx]) items[idx].classList.add('active');
+  if(key==='carrito') renderCart();
+  closeSidebar();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── SIDEBAR ── */
+function openSidebar(){
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* ── COPY ALIAS ── */
+function copyAlias(){
+  navigator.clipboard.writeText('rayo.alcuza.afino.mp').then(()=>{
+    showToast('¡Alias copiado! 📋');
+  }).catch(()=>{
+    showToast('Alias: rayo.alcuza.afino.mp');
+  });
+}
+
+/* ── TOAST ── */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+/* ── INIT ── */
+buildGallery();
+renderCart();
+</script>
+</body>
+</html>
